@@ -1,0 +1,17 @@
+1- Para que serve o atributo data de um componente?
+O atributo data se refere aos dados que o componente vai receber, ou seja todos os atributos que
+o componente atual terá. Todas as variáveis que usaremos em um bloco estarao no retorno dessa
+função.
+
+2 - O que são as diretivas? Defina cada diretiva a seguir:
+São metodos ou tratativas que serao executados dentro de um componente ou div. São manipuladores
+de template, usados como atributos do html. Com ela podemos alterar o nosso dom acrescentando 
+ou omitindo informações.
+
+v-once = Só exibe os valores uma unica vez.
+v-if = Uma condição para exibir algo na tela.
+v-text = Exibe os valores dos dados
+v-for = Como um loop para percorrer e exibir um array de elementos.
+v-model = Vinculo entre interface e atributo
+v-on(@) = Como um evento em algum elemento html, uma escuta do html para executar alguma função
+v-bind(:) = Adiciona detalhes a pagina, como esconder algo até certo evento.

@@ -1,0 +1,38 @@
+1- Porque devemos reutilizar nosso componentes? O que isso traz de ganho?
+    Reduz duplicação de código, facilita manutenção(alteração reflete em todos os lugares),
+    melhora a organização do projeto, aumenta a produtividade, garante padronização visual
+    e de comportamento, facilita testes e escalabilidade.
+
+    O ganho principal é manutenabilidade, reutilização e clareza no código, além de tornar
+    a aplicação mais flexível e profissional.
+
+2- Em um componente chamado slide, devemos receber um conteúdo html com a imagem e o texto
+que o slide vai apresentar.
+    Utilizaria slots, permitem passar conteúdo html dinâmico de fora para dentro do componente
+    mantendo o componente flexível e reutilizável. Assim, o componente slide não precisa
+    saber previamente qual imagem ou texto será exibido.
+
+3- Devemos informar ao componente Resultado que o valor total da conta presente no componente
+Calcula se alterou.
+    Utilizaria emit, usado para comunicação do componente filho para o pai, avisando que algo mudou.
+    O componente Calcula emite um evento informando a alteração, e o componente Resultado (ou pai)
+    reage a esse evento.
+
+4- Temos de receber o nome do titulo do componente Postagem. Além disso, também receberemos o nome do seu autor.
+    Utilizaria props, usadas para passar dados do componente pai para o componente filho, como strings, números
+    ou objetos. Nesse caso, o título e o autor são dados simples que vêm de fora.
+
+5- O sistema já tem um componente chamado Pessoa, com dados, filtros etc., e queremos criar um componente
+Gerente. Este vai possuir praticamente tudo o que outro componente apresenta.
+    Utilizaria mixins, permite reutilizar lógica (dados, métodos, filtros, hooks) entre múltiplos componentes.
+    Como Gerente possui praticamente a mesma lógica de Pessoa, o mixin evita duplicidade de código.
+    OBS: em projetos mais modernos (Vue 3), Composition API é preferível, mas mixins ainda são válidos conceitualmente.
+
+Resumo Rápido
+
+Situação	                Solução
+------------------------------------
+Conteúdo HTML dinâmico	    Slots
+Comunicação filho → pai	    emit
+Passar dados simples	    props
+Reaproveitar lógica	        mixins

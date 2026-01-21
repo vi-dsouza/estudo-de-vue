@@ -1,0 +1,50 @@
+NESSE PROJETO OS PACOTES FORAM ATUALIZADOS
+
+Instalando o Vue-router: npm install vue-router 
+
+Memorize a teoria
+
+1- O que são rotas? Quando devemos usá-las?
+    Rotas são responsáveis por mapear urls para componentes ou páginas dentro de uma aplicação. Em
+    aplicações spa (single page application), as rotas permitem navegar entre diferentes telas sem 
+    regarregar a página.
+
+    Devemos usar rotas quando: 
+
+    - A aplicação possui mais de uma página ou visão,
+    - Precisamos de navegação por url,
+    - Queremos permitir:
+        * uso de botao voltar/avançar do navegador
+        * acesso direto por link (ex: /usuarios)
+    - Desejamos uma melhor organização e experiência do usuário
+
+2- Quais são as desvantagens de se usar a hash em urls de um sistema?
+    Ela coloca uma # nas rotas de sua aplicação. 
+    x - urls menos amigáveis e menos profissionais
+    x - pior SEO, pois mecanismos de busca tem mais dificuldade para indexar
+    x - a url não representa um recurso real ao servidor
+    x - pode causar limitações em sistemas que dependem de urls limpas
+    x - menor compatibilidade com análises e métricas (analytics)
+
+    O hash é útil em ambientes simples ou quando não há controle do servidor, mas não é ideal para sistemas maiores.
+
+3- Quando devemos usar sub-rotas?
+    Sub-rotas ou rotas aninhadas devem ser usadas quando existe uma hierarquia de páginas, ou seja, uma página "filha"
+    que depende de outra.
+
+    Devemos usar quando: 
+        - Uma rota possui seções internas
+        - Parte da interface permanece fixa (menu, layout) e só o conteúdo muda
+        - Existe uma relação lógica entre as páginas
+          Ex: /usuarios
+              /usuarios/novo
+              /usuarios/editar
+
+
+RESUMO RÁPIDO
+
+Pergunta	            Resposta curta
+-------------------------------------------------------
+O que são rotas?	    Mapeiam URLs para componentes
+Desvantagem da hash	    URL feia, SEO ruim
+Quando usar sub-rotas	Quando há hierarquia de páginas
