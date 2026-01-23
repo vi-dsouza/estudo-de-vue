@@ -1,0 +1,25 @@
+<template>
+    <div>
+        <button @click="apagar()">D</button>
+    </div>
+</template>
+
+<script>
+    export default {
+        name: 'DelTarefa',
+        //recebe a propriedade chamada tarefa, que dira qual deve ser apagada.
+        props: {
+            tarefa: {
+                required: true,
+                type: String
+            }
+        },
+        methods: {
+            //metodo que sera executado quando o botao for clicado.
+            //apenas fara um commit na mutacao criada, passando o parametro a tarefa recebida na pripriedade
+            apagar() {
+                this.$store.commit('DEL_TAREFA', this.tarefa)
+            }
+        },
+    }
+</script>

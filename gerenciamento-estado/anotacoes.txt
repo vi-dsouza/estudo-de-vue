@@ -1,0 +1,20 @@
+O Vuex é um gerenciador global de dados, no qual você pode ter uma loja de dados
+que todos os componentes poderão acessar e manipular. Seu objetivo é facilitar a 
+troca de dados, mantendo a organização, a segurança e uma única fonte.
+Centralizando a fonte de dados da aplicação, você garantirá que não haja dados
+dupliicados e nem distintos quando deveriam ser iguais. Além disso, no vuex temos o 
+gerenciamento de estado, em que você pode ver com facilidade a alteração da interface
+guiada pelo estado de seus dados. O vuex tem a capacidade de deixar todos os estados
+armazenados para futuras consultas.
+
+_ Instalação do Vuex
+npm install vuex 
+
+As 5 partes do Vex
+
+1. state - usado para a definição de dados que a loja possui;
+2. getters - que são os transmissores dessses dados, utilizados para pegar dados da loja;
+3. mutations - que são os manipuladores de dados;
+4. actions - cuja única função é submeter mutações;
+5. modules - grupos de tudo o que vimos anteriormente, assim priorizamos a organização.
+
