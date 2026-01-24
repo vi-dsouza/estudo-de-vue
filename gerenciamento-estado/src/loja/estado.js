@@ -1,3 +1,3 @@
 export default {
-    tarefas: [],
+    nome: 'VueJS',
 }

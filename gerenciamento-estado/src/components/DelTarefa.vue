@@ -18,7 +18,8 @@
             //metodo que sera executado quando o botao for clicado.
             //apenas fara um commit na mutacao criada, passando o parametro a tarefa recebida na pripriedade
             apagar() {
-                this.$store.commit('DEL_TAREFA', this.tarefa)
+                //this.$store.commit('DEL_TAREFA', this.tarefa)
+                this.$store.dispatch('removerTarefa', this.tarefa)
             }
         },
     }

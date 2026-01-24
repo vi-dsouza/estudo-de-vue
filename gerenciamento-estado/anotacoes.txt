@@ -18,3 +18,18 @@ As 5 partes do Vex
 4. actions - cuja única função é submeter mutações;
 5. modules - grupos de tudo o que vimos anteriormente, assim priorizamos a organização.
 
+ACTIONS - EXECUTANDO MUTAÇÕES INDIRETAMENTE
+
+Ações podem ser assíncronas - executadas juntamente com outra tarefa - e têm o único papel de 
+executar commits, enquanto mutações alteram o estado de um dado.
+
+O uso de ações no vuex não é algo obrigatorio e viria a ser melhor aproveitado casa tiéssemos
+junto com a store, uma API externa ou dados muito complexos que demorassem para serem mutados,
+assim podendo fazer uso do assincronismo.
+
+MODULES - ORGANIZANDO INFORMAÇÕES
+
+Um módulo é um grupo composto de state, actions, getters e mutations. No fim, podemos adicionar
+diversos módulos na nossa store e, tendo esses arquivos separados por módulos, nossa loja fica mais 
+bem dividida.
+
