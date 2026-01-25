@@ -1,14 +1,14 @@
 O Vuex é um gerenciador global de dados, no qual você pode ter uma loja de dados
-que todos os componentes poderão acessar e manipular. Seu objetivo é facilitar a 
+que todos os componentes poderão acessar e manipular. Seu objetivo é facilitar a
 troca de dados, mantendo a organização, a segurança e uma única fonte.
 Centralizando a fonte de dados da aplicação, você garantirá que não haja dados
-dupliicados e nem distintos quando deveriam ser iguais. Além disso, no vuex temos o 
+dupliicados e nem distintos quando deveriam ser iguais. Além disso, no vuex temos o
 gerenciamento de estado, em que você pode ver com facilidade a alteração da interface
 guiada pelo estado de seus dados. O vuex tem a capacidade de deixar todos os estados
 armazenados para futuras consultas.
 
 _ Instalação do Vuex
-npm install vuex 
+npm install vuex
 
 As 5 partes do Vex
 
@@ -20,7 +20,7 @@ As 5 partes do Vex
 
 ACTIONS - EXECUTANDO MUTAÇÕES INDIRETAMENTE
 
-Ações podem ser assíncronas - executadas juntamente com outra tarefa - e têm o único papel de 
+Ações podem ser assíncronas - executadas juntamente com outra tarefa - e têm o único papel de
 executar commits, enquanto mutações alteram o estado de um dado.
 
 O uso de ações no vuex não é algo obrigatorio e viria a ser melhor aproveitado casa tiéssemos
@@ -30,6 +30,90 @@ assim podendo fazer uso do assincronismo.
 MODULES - ORGANIZANDO INFORMAÇÕES
 
 Um módulo é um grupo composto de state, actions, getters e mutations. No fim, podemos adicionar
-diversos módulos na nossa store e, tendo esses arquivos separados por módulos, nossa loja fica mais 
+diversos módulos na nossa store e, tendo esses arquivos separados por módulos, nossa loja fica mais
 bem dividida.
 
+MAPEANDO ESTADO COM COMPONENTES
+
+Mapeando states
+
+Podemos transformar nossa variaveis de estado em prorpiedades computadas do componente.
+
+Mapeando getters
+
+Esse processo e bem parecido com o anterior. Nossos getters, como geralmente sao dados, devem ser
+representados lovalmente em componentes por propriedades computadas.
+
+O livro não apresenta mapeamento de mutações, mas o processo é o mesmo somente utilizando mapMutations.
+
+Mapeando actions
+
+Como ações são métodos, é necessário mapeá-las como métodos do componente, e não mais como propriedades
+computadas. Mas o processo ainda assim é bem parecido com o anterior.
+
+Memorize a Teoria
+
+1- Por que e quando devemos usar o Vuex?
+  O vuex centraliza o estado da aplicação.
+  Ele resolve principalmente:
+    *compartilhamento de dados entre vários componentes.
+    *comunicacao entre componentes distantes (evita pops drilling)
+    *controle previsivel de mudancas de estado
+
+  Use o vuex quando?
+    *vários componentes usam os mesmos dados.
+    *o estado precisa persistir entre páginas.
+    *a logica de estado comeca a ficar confusa
+    *voce precisa debugar quem mudou o estado e quando
+
+  Nao use vuex quando:
+    *a aplicação e pequena
+    *os dados so pertencem a um componente.
+    *props e emit resolvem bem.
+
+  * Se mais de um componente depende do mesmo estado -> considere vuex.
+
+2- Qual é a melhor maneira de alterar dados de estado do Vuex? Por que?
+  A melhor maneira e usar mutations. Elas garantem previsibilidade, permitem debuggin
+  , evitam alteracoes diretas e desorganizadas e seguem o fluxo unidirecional do vuex.
+
+  mutations: {
+    ADD_TAREFA(state, tarefa) {
+      state.tarefas.push(tarefa)
+    }
+  }
+  no componente:
+  this.$store.commit('ADD_TAREFA', tarefa)
+
+  nunca faca isso
+  this.$store.state.tarefas.push(tarefa)
+  isso quebra o controle do vuex
+
+3- Como podemos melhorar a organizacao da nossa store quando temos diversos dados de estado,
+multacoes, etc?
+  Use modules.
+  Em vez de uma store gigante:
+  store/
+ ├── index.js
+ ├── modules/
+ │    ├── tarefas.js
+ │    ├── usuarios.js
+ │    └── auth.js
+
+ Beneficios: codigo mais limpo, facil manutencao, separacao de responsabilidades e escalável.
+
+4- Caso um desenvolvedor queira eliminar o acesso ao $store, o que ele deve fazer?
+  Usar helpers do vuex.
+  Ex: mapState, mapGetters, mapActions, mapMutations.
+  computed: {
+    ...mapGetters(['listaTarefas'])
+  },
+  methods: {
+    ...mapActions(['adicionarTarefa'])
+  }
+
+  Porque isso e melhor: desacopla o componente vuex, facilita testes, codigo mais limpo e legivel,
+  facilita migracao futura. (ex: pinia)
+
+Se voce esta comecando agora ou em projetos novos:
+  Pinia e o substituto oficial do Vuex no vue3.

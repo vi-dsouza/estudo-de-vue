@@ -3,7 +3,7 @@
     <AddTarefa></AddTarefa>
     <Tarefas></Tarefas>
     <Busca></Busca>
-    
+
   </div>
 </template>
 
@@ -12,10 +12,15 @@
 import AddTarefa from './components/AddTarefa.vue';
 import Busca from './components/Busca.vue';
 import Tarefas from './components/Tarefas.vue';
+import {mapState} from  'vuex'
 
   export default {
     name: 'app',
-    components: {AddTarefa, Tarefas, Busca}
+    components: {AddTarefa, Tarefas, Busca},
+    computed: {
+      //... spread operator
+      ...mapState(['nome'])
+    }
   }
 
 </script>
